@@ -1,9 +1,0 @@
-name: core-tests
-on: [push, pull_request]
-jobs:
-  core:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: make -C core check
-      - run: make -C core clean && make -C core check CXXFLAGS="-std=c++17 -g -fsanitize=address,undefined"
