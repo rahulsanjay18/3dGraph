@@ -14,3 +14,4 @@ graph/bin/Urho3D.log
 *.layout
 *.o
 *.pyc
+core/core_tests
