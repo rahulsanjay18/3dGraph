@@ -13,3 +13,6 @@ Not attempted: #4 (needs a mesh API decision), #13/#14/#19/#22 (need the rendere
 
 ## Not verified
 Nothing in `core/` has been used by the Urho3D code. The CI file has never run on GitHub.
+
+## Block heights (#6) and environment (#23)
+`core/blocks.*`: linear z -> height map, clamped, NaN/inf hidden (height 0); `core/environment.*`: Meyers singleton with bounds, centre, block counts, keyed status lines. The singleton has a `reset()` because tests share it. Neither is used by `graph/main.cpp` yet.
