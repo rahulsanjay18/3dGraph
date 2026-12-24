@@ -19,3 +19,6 @@ Nothing in `core/` has been used by the Urho3D code.
 
 ## Vectors (#5) and camera ring (#20)
 `core/vector3.*`. INTERPRETATION (please confirm): in `make_arrow`, `absolute_length` true draws the vector at its real length; false multiplies by the graph's display scale. The ticket's 'default 1' is read as default true. `camera_ring` returns the four camera positions; rotation order is x, then y, then z (radians). Cameras are positions only: pointing a camera at the centre is the renderer's job.
+
+## Calculus, 3-variable grids, time slider (#8 #9 #10 #11 #12)
+`core/calculus.*`. Everything is numerical (central differences, midpoint rule): the tests state their tolerances (surface area of z=x^2 within 1e-3 at 41x41 points; exact for planes). `surface_area` and `triple_integral` use the same `RES` = number of points convention (RES-1 cells). The 4-D slider and playback are time maths only (no UI). The 'display range as default range' of #8/#11 is the caller's job: pass the GraphEnvironment bounds in a GridSpec.
