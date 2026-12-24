@@ -16,3 +16,6 @@ Nothing in `core/` has been used by the Urho3D code.
 
 ## Block heights (#6) and environment (#23)
 `core/blocks.*`: linear z -> height map, clamped, NaN/inf hidden (height 0); `core/environment.*`: Meyers singleton with bounds, centre, block counts, keyed status lines. The singleton has a `reset()` because tests share it. Neither is used by `graph/main.cpp` yet.
+
+## Vectors (#5) and camera ring (#20)
+`core/vector3.*`. INTERPRETATION (please confirm): in `make_arrow`, `absolute_length` true draws the vector at its real length; false multiplies by the graph's display scale. The ticket's 'default 1' is read as default true. `camera_ring` returns the four camera positions; rotation order is x, then y, then z (radians). Cameras are positions only: pointing a camera at the centre is the renderer's job.
